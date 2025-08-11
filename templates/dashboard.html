@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Your Notes{% endblock %}
+{% block content %}
+<h2>Welcome! Create a New Note</h2>
+<form method="POST" action="/">
+    <input type="text" name="title" placeholder="Note Title" required>
+    <textarea name="content" rows="4" placeholder="Write your note here..." required></textarea>
+    <button type="submit">Add Note</button>
+</form>
+
+<h3>Your Notes</h3>
+{% for note in notes %}
+<div class="note">
+    <strong>{{ note.title }}</strong>
+    <p>{{ note.content }}</p>
+    <small>{{ note.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+    <div class="actions">
+   <a href="/edit/{{ note.id }}" 
+   style="display: inline-block; padding: 5px 10px; background-color: #3f51b5; color: white; 
+          text-decoration: none; border-radius: 5px; font-size: 14px;">
+    Edit
+    </a>
+    <a href="/delete/{{ note.id }}"
+    style="display: inline-block; padding: 5px 10px; background-color: #f44336; color: white; 
+          text-decoration: none; border-radius: 5px; font-size: 14px;"> Delete</a>
+</a>
+
+</div>
+</div>
+{% else %}
+<p>No notes yet.</p>
+{% endfor %}
+{% endblock %}
